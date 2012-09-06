@@ -173,6 +173,8 @@ INSTALLED_APPS = (
     'social_auth',
     # MeVisLab Visualisation through the browser. see https://github.com/comic/comic-django/issues/10
     'mevislab_visualisation',
+    # provides abstraction layer for file upload/download  
+    'filetransfers',
     #Moved admin to last position to make sure any admin interface template overrides defined in other modules are heeded  
     'django.contrib.admin',
 )
