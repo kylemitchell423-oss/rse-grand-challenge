@@ -44,18 +44,23 @@
 
 
 {% block loginbutton %}
-	{% if  site.hide_signin %}
-				
-		{% else %}
-		<li><a class="menuItem" href="{% url 'comicsite_signin' site.short_name %}?next={% url 'comicsite.views.page' site.short_name currentpage.title %}">Sign in / Register</a></li>
+	{% if site.hide_signin %}
+					
+	{% else %}
+		{% if user.is_authenticated %}                  			                        	                          
+            <li> <a class="menuItem" href="{% url 'userena_signout' %}?next={% url 'comicsite.views.page' site.short_name currentpage.title %}">Signout</a> </li>
+        {% else %}	                                                    	
+        	<li><a class="menuItem" href="{% url 'comicsite_signin' site.short_name %}?next={% url 'comicsite.views.page' site.short_name currentpage.title %}">Sign in / Register</a></li>
+        {% endif %}		
 			
 	{% endif %}
 {% endblock %}
 
 {% block adminbutton %}
 	{% get_obj_perms user for site as "site_perms" %}		
-	<li class="menuBullet"><img src="{{ STATIC_URL }}img/menu_bullet.png"></li>
+	
 	{% if "change_comicsite" in site_perms or request.user.is_superuser %}
+	  <li class="menuBullet"><img src="{{ STATIC_URL }}img/menu_bullet.png"></li>
 	   <li> <a class="menuItem" href="{% url 'admin:comicmodels_comicsite_change' site.pk%}">Admin</a></li>	   	  
     
 	{% endif %}
