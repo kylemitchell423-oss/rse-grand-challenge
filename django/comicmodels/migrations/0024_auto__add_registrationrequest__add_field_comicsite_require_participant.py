@@ -5,6 +5,8 @@ from south.v2 import SchemaMigration
 from django.db import models
 
 
+
+
 class Migration(SchemaMigration):
 
     def forwards(self, orm):
@@ -12,7 +14,7 @@ class Migration(SchemaMigration):
         db.create_table(u'comicmodels_registrationrequest', (
             (u'id', self.gf('django.db.models.fields.AutoField')(primary_key=True)),
             ('user', self.gf('django.db.models.fields.related.ForeignKey')(to=orm['auth.User'])),
-            ('comicsite', self.gf('django.db.models.fields.related.ForeignKey')(to=orm['comicmodels.ComicSite'])),
+            ('project', self.gf('django.db.models.fields.related.ForeignKey')(to=orm['comicmodels.ComicSite'])),
             ('created', self.gf('django.db.models.fields.DateTimeField')(default=datetime.date.today, auto_now_add=True, blank=True)),
             ('changed', self.gf('django.db.models.fields.DateTimeField')(null=True, blank=True)),
             ('status', self.gf('django.db.models.fields.CharField')(default='PEND', max_length=4)),
@@ -23,7 +25,6 @@ class Migration(SchemaMigration):
         db.add_column(u'comicmodels_comicsite', 'require_participant_review',
                       self.gf('django.db.models.fields.BooleanField')(default=False),
                       keep_default=False)
-
 
     def backwards(self, orm):
         # Deleting model 'RegistrationRequest'
@@ -115,9 +116,9 @@ class Migration(SchemaMigration):
         u'comicmodels.registrationrequest': {
             'Meta': {'object_name': 'RegistrationRequest'},
             'changed': ('django.db.models.fields.DateTimeField', [], {'null': 'True', 'blank': 'True'}),
-            'comicsite': ('django.db.models.fields.related.ForeignKey', [], {'to': u"orm['comicmodels.ComicSite']"}),
             'created': ('django.db.models.fields.DateTimeField', [], {'default': 'datetime.date.today', 'auto_now_add': 'True', 'blank': 'True'}),
             u'id': ('django.db.models.fields.AutoField', [], {'primary_key': 'True'}),
+            'project': ('django.db.models.fields.related.ForeignKey', [], {'to': u"orm['comicmodels.ComicSite']"}),
             'status': ('django.db.models.fields.CharField', [], {'default': "'PEND'", 'max_length': '4'}),
             'user': ('django.db.models.fields.related.ForeignKey', [], {'to': u"orm['auth.User']"})
         },
