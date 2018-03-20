@@ -8,7 +8,6 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('comicmodels', '0006_auto_20180319_1804'),
         ('pages', '0001_initial'),
     ]
 
