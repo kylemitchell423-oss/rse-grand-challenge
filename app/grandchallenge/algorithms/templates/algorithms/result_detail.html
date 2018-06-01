@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+    <h2>Result</h2>
+
+    {{ object.job.get_absolute_url }}
+
+    <pre>
+        {{ object.output }}
+    </pre>
+
+{% endblock %}
