@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load url %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block title %}
+    Request - Challenges - {{ block.super }}
+{% endblock %}
+
+{% block breadcrumbs %}
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'challenges:list' %}">Challenges</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'challenges:requests-list' %}">Your Challenge Requests</a></li>
+        <li class="breadcrumb-item active" aria-current="page"><a href="{% url 'challenges:requests-detail' pk=object.pk %}">{{ object.title }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Update</li>
+    </ol>
+{% endblock %}
+
+{% block content %}
+    <h2>Update Challenge Request - {{ object.short_name }}</h2>
+
+    <p>
+        Your answers in the request will help our team of reviewers decide whether and in what way we can support your challenge.
+    </p>
+
+    <p>
+        Before you fill out this form, please have a look at our <a href="https://grand-challenge.org/documentation/challenges/" target='_blank'>challenge documentation</a>
+        and read our <a href="https://grand-challenge.org/challenge-policy-and-pricing/" target='_blank'>challenge pricing policy</a>.
+    </p>
+    {% crispy form %}
+{% endblock %}
+
+{% block script %}
+    {{ block.super }}
+    <script type="module" src="{% static "js/challenges/challenge_request_dynamic_fields.mjs" %}"></script>
+    <script type="text/javascript" src="{% static "js/unsavedform.js" %}"></script>
+{% endblock %}
