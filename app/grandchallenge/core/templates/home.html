@@ -36,7 +36,7 @@
 
                 <ol class="carousel-indicators position-relative">
                     {% for item in news_carousel_items %}
-                        <li class="bg-primary {% if forloop.counter == 1 %}active{% endif %}" data-target="#newsCarousel"
+                        <li class="bg-primary {% if forloop.counter == 1 %}active{% endif %}" data-bs-target="#newsCarousel"
                             data-slide-to="{{ forloop.counter0 }}">
                         </li>
                     {% endfor %}
